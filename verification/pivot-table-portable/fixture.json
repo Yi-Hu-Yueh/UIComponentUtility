@@ -1,0 +1,8 @@
+[
+ {"uid":0,"region":"北區","kind":"甲","when":"2026-12-31","value":"0.10","units":"1.000","person":"同一人"},
+ {"uid":1,"region":"北區","kind":"甲","when":"2027-01-01","value":"0.20","units":"2.000","person":"同一人"},
+ {"uid":2,"region":"北區","kind":"乙","when":"2027-01-02","value":"9.70","units":"3.000","person":"另一人"},
+ {"uid":3,"region":"南區","kind":"甲","when":null,"value":"0.00","units":"0.000","person":"同一人"},
+ {"uid":4,"region":"南區","kind":"丙","when":"2024-02-29","value":null,"units":null,"person":null},
+ {"uid":5,"region":null,"kind":"乙","when":"2026-03-08","value":"10000000000000000.25","units":"0.150","person":"大數"}
+]

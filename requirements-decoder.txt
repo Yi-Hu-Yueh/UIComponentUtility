@@ -1,0 +1,3 @@
+# Optional independent barcode browser-test decoder only; not needed by demos.
+Pillow>=12,<13
+zxing-cpp>=3.2,<4

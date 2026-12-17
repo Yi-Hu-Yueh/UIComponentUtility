@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">倉庫示意配置圖</title><desc id="desc">原創示意圖。A、B、C 儲位、中央通道、收貨與出貨區，僅供圖片熱點元件展示。</desc>
+<defs><pattern id="floor" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f8fafc"/><path d="M40 0H0V40" fill="none" stroke="#dce4ec"/></pattern><pattern id="shelf" width="56" height="60" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="48" height="52" rx="3" fill="#d8e8f9" stroke="#6395bd"/></pattern></defs>
+<rect width="1200" height="760" fill="#eef3f8"/><rect x="28" y="68" width="1144" height="660" rx="12" fill="url(#floor)" stroke="#537189" stroke-width="5"/>
+<g font-family="system-ui,sans-serif" fill="#183b56"><text x="42" y="44" font-size="27" font-weight="bold">倉庫配置示意圖</text><text x="1150" y="42" font-size="16" text-anchor="end">示意用途 · 非實際庫存配置</text>
+<rect x="62" y="107" width="432" height="250" rx="8" fill="#e3effc" stroke="#76a5cf"/><rect x="84" y="150" width="386" height="180" fill="url(#shelf)"/><text x="82" y="135" font-size="22">A 區儲位</text>
+<rect x="666" y="107" width="432" height="290" rx="8" fill="#e8f7ee" stroke="#7fb99d"/><rect x="694" y="153" width="375" height="210" fill="url(#shelf)"/><text x="688" y="135" font-size="22">B 區儲位</text>
+<rect x="62" y="445" width="432" height="205" rx="8" fill="#fff3d9" stroke="#c2a060"/><rect x="84" y="492" width="386" height="130" fill="url(#shelf)"/><text x="82" y="477" font-size="22">C 區儲位</text>
+<rect x="666" y="460" width="194" height="190" rx="8" fill="#e8e3f7" stroke="#aa96cd"/><text x="763" y="510" font-size="22" text-anchor="middle">收貨區</text><rect x="700" y="540" width="50" height="50" fill="#b9a2d8"/><rect x="768" y="540" width="58" height="50" fill="#b9a2d8"/>
+<rect x="895" y="460" width="203" height="190" rx="8" fill="#e0f1f3" stroke="#6bafb6"/><text x="997" y="510" font-size="22" text-anchor="middle">出貨區</text><path d="M938 569h110m-22-20 22 20-22 20" fill="none" stroke="#397f88" stroke-width="8"/>
+<path d="M571 112v525M90 405h1000" fill="none" stroke="#bcc8d4" stroke-width="30"/><path d="M571 112v525M90 405h1000" fill="none" stroke="white" stroke-width="3" stroke-dasharray="18 15"/>
+<text x="570" y="686" text-anchor="middle" font-size="19">中央通道</text><text x="60" y="706" font-size="15">入口</text><text x="1115" y="706" font-size="15">出口</text></g></svg>

@@ -1,0 +1,13 @@
+import {createImageHotspot} from './components/image-hotspot/image-hotspot.js';
+const storage='independent-image-hotspot-v1',message=document.querySelector('#message');
+const fields={id:'key',recordId:'assetKey',type:'shape',x:'leftRatio',y:'topRatio',width:'wideRatio',height:'highRatio',label:'caption',color:'stroke',backgroundColor:'paint',opacity:'alpha',description:'notes',marker:'symbol'};
+const assets=[{key:0,code:'EQ-A',caption:'掃描設備',serial:'LOCAL-001'},{key:'device-b',code:'EQ-B',caption:'校驗設備',serial:'LOCAL-002'}];
+const initial=[{key:'spot-zero',assetKey:0,shape:'point',leftRatio:.25,topRatio:.30,caption:'設備位置',stroke:'#7c3aed',symbol:'◆',notes:'數字ID0正確保留。'},{key:8,assetKey:'device-b',shape:'rect',leftRatio:.60,topRatio:.26,wideRatio:.23,highRatio:.20,caption:'校驗區域',stroke:'#b45309',paint:'#facc15',alpha:.25,notes:'不同資料欄位名稱。'}];
+let fail=false;
+function read(){try{return JSON.parse(localStorage.getItem(storage))??structuredClone(initial);}catch{return structuredClone(initial);}}
+const view=createImageHotspot({image:{id:'independent-office',src:'./office.svg',alt:'獨立正方形設備平面圖'},fields,hotspots:read(),height:600,title:'設備圖片熱點',recordInfo:id=>{const row=assets.find(row=>row.key===id);return {title:'獨立設備資訊',fields:row?[{label:'設備代碼',value:row.code},{label:'名稱',value:row.caption},{label:'序號',value:row.serial}]:[{label:'關聯狀態',value:'尚未選取'}]};},onSelect:(hotspotId,recordId)=>{message.textContent=`熱點 ${typeof hotspotId} ${hotspotId}；關聯 ${typeof recordId} ${recordId}`;},onSelectRecord:async({hotspot})=>hotspot.assetKey===0?'device-b':0,onOpenRecord:(id,context)=>{message.textContent=`既有設備編輯器回呼：${typeof id} ${id}；熱點 ${context.hotspotId}`;},onSave:async({hotspots})=>{await new Promise(resolve=>setTimeout(resolve,200));if(fail){fail=false;document.querySelector('#fail').textContent='下一次儲存模擬失敗：關閉';throw new Error('示範儲存失敗；尚未儲存的變更已保留。');}localStorage.setItem(storage,JSON.stringify(hotspots));message.textContent='已儲存至獨立服務的本機儲存空間。';}});
+document.querySelector('#image').append(view);
+document.querySelector('#reload').onclick=()=>{try{view.setHotspots(read());message.textContent='已載入上次儲存配置。';}catch(error){message.textContent=error.message;}};
+document.querySelector('#fail').onclick=()=>{fail=!fail;document.querySelector('#fail').textContent=`下一次儲存模擬失敗：${fail?'開啟':'關閉'}`;};
+function audit(){const resources=performance.getEntriesByType('resource').map(row=>row.name);document.querySelector('#audit').textContent=JSON.stringify({origin:location.origin,resources,foreignRequests:resources.filter(url=>new URL(url).origin!==location.origin),hotspots:view.getHotspots()},null,2);}
+view.addEventListener('image-load',audit);view.addEventListener('hotspots-change',audit);view.addEventListener('hotspots-saved',audit);

@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>獨立設備資料維護</title><link rel="stylesheet" href="style.css"></head>
+<body><header><small>元件移植驗證／獨立服務與資料庫</small><h1>設備資料維護</h1><p>本程式使用自己的查詢視窗元件副本，可獨立執行。</p></header>
+<main><section><h2 id="heading">新增設備</h2><form id="equipment-form">
+<label>設備編號<input name="tag" required maxlength="40"></label><label>設備名稱<input name="label" required maxlength="120"></label>
+<div class="lookup"><label>位置<input name="location_label" readonly required></label><button type="button" id="lookup">查詢位置</button></div>
+<label>帶回的區域<input name="zone" readonly></label><label>帶回的空間容量<input name="capacity" readonly></label>
+<div class="actions"><button type="submit">儲存設備</button><button type="button" id="new">新增／清除</button><button type="button" id="delete" disabled>刪除</button></div></form><p id="message" role="status" aria-live="polite"></p></section>
+<section><h2>已儲存設備</h2><button id="refresh">重新載入記錄</button><div class="scroll"><table><thead><tr><th>記錄編號</th><th>設備編號</th><th>設備名稱</th><th>位置</th><th>區域</th><th>容量</th></tr></thead><tbody></tbody></table></div><p>重新整理瀏覽器後，可確認設備資料已持久儲存。</p></section></main><script type="module" src="app.js"></script></body></html>

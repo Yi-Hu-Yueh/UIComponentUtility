@@ -1,0 +1,32 @@
+:root { font: 15px/1.5 Inter, system-ui, sans-serif; color: #1c3047; background: #eef3f8; color-scheme: light; }
+* { box-sizing: border-box; } body { margin: 0; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 32px max(28px, calc((100vw - 1420px)/2)); background: #122d49; color: white; }
+h1 { margin: 4px 0 7px; font-size: 2rem; letter-spacing: -.035em; } header p { margin: 0; color: #c0d2e3; }
+.eyebrow { font-size: .72rem; letter-spacing: .13em; font-weight: 750; color: #5884a8; } header .eyebrow { color: #82bfec; }
+main { max-width: 1480px; margin: auto; padding: 26px 28px; } nav { display: flex; gap: 8px; margin-bottom: 24px; }
+button, .button { font: inherit; border: 1px solid #c0cedd; border-radius: 7px; background: white; color: #24435f; padding: 9px 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .button:hover { border-color: #347ab6; background: #eef7ff; } button:disabled { opacity: .4; cursor: default; }
+#audit-record[hidden] { display: none; }
+nav { flex-wrap: wrap; }
+.audit-demo-maintenance header, .audit-demo-maintenance nav { display: none; }
+.audit-demo-maintenance main { padding: 10px; }
+button.primary, .button.primary, nav button[aria-current="page"] { background: #1257a1; border-color: #1257a1; color: white; }
+header .button { background: #ffffff10; color: white; border-color: #ffffff50; white-space: nowrap; }
+.workspace { display: grid; grid-template-columns: minmax(340px, .85fr) minmax(460px, 1.3fr); gap: 22px; align-items: start; }
+.panel { border: 1px solid #d6e1ec; background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 18px #19355505; margin-bottom: 20px; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 20px; }
+h2 { font-size: 1.15rem; margin: 0; } .badge { background: #edf4fb; border-radius: 20px; padding: 5px 12px; color: #3d6489; font-size: .8rem; white-space: nowrap; }
+.fields { display: grid; gap: 16px; } label { display: block; font-size: .85rem; font-weight: 600; color: #425c76; }
+input { width: 100%; padding: 10px 11px; margin-top: 5px; font: inherit; font-weight: 400; border: 1px solid #b8c8d9; border-radius: 6px; color: #1c3047; background: #fff; }
+input[readonly] { background: #f0f5fa; } .lookup-field { display: flex; align-items: end; gap: 8px; } .lookup-field label { flex: 1; } .lookup-field button { white-space: nowrap; }
+.form-actions { display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid #e4ebf3; padding-top: 20px; margin-top: 24px; }
+.danger { color: #a33542; } .note { font-size: .8rem; color: #6e8195; margin-bottom: 0; } #message { min-height: 24px; color: #137258; } #message.error { color: #ad263a; }
+#list-search { display: flex; align-items: end; gap: 10px; margin-bottom: 16px; } #list-search label { flex: 1; }
+.table-scroll { overflow: auto; } table { width: 100%; border-collapse: collapse; text-align: left; font-size: .85rem; } th { background: #eff4fa; color: #526d88; font-size: .75rem; white-space: nowrap; } td, th { padding: 11px 10px; border-bottom: 1px solid #e3ebf3; } tbody tr { cursor: pointer; } tbody tr:hover { background: #edf6ff; } tbody tr[aria-selected="true"] { background: #deecfc; }
+td button { padding: 4px 8px; font-size: .8rem; } .list-pager { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 8px; font-size: .8rem; }
+:focus-visible { outline: 3px solid #e99b34; outline-offset: 2px; } pre { white-space: pre-wrap; padding: 16px; border-radius: 6px; background: #edf3fa; overflow-wrap: anywhere; } #catalog { max-width: 1050px; } #catalog h2 { margin-top: 12px; } #catalog p { white-space: pre-wrap; }
+.embedded-editor header, .embedded-editor nav, .embedded-editor .records { display: none; }
+.embedded-editor main { padding: 12px; }
+.embedded-editor .workspace { grid-template-columns: 1fr; }
+@media(max-width: 980px) { .workspace { grid-template-columns: 1fr; } header { align-items: start; } }
+@media(max-width: 600px) { header { flex-direction: column; padding: 24px 18px; } main { padding: 20px 14px; } .panel { padding: 18px; } nav { flex-wrap: wrap; } }

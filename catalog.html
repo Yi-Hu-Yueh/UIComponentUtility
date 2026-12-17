@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AIuiCompUtil · 元件目錄</title><link rel="stylesheet" href="/demos/demo_erp/style.css"></head>
+<body><header><div><span class="eyebrow">AIuiCompUtil／獨立元件庫</span><h1>ERP 元件目錄</h1><p>原生 JavaScript 可移植元件，連接實際資料；可單獨複製所需元件使用。</p></div><a class="button" href="http://127.0.0.1:8011/">獨立移植驗證 ↗</a></header><main id="catalog"></main>
+<script type="module">
+import metadata from './components/lookup-dialog/metadata.js';
+import {registerComponent, listComponents} from './components/registry.js';
+registerComponent(metadata);
+import masterDetail from './components/master-detail/metadata.js';
+registerComponent(masterDetail);
+import dualList from './components/dual-list/metadata.js';
+registerComponent(dualList);
+import conditionalField from './components/conditional-field/metadata.js';
+registerComponent(conditionalField);
+import gantt from './components/gantt/metadata.js';
+registerComponent(gantt);
+import statisticalChart from './components/statistical-chart/metadata.js';
+registerComponent(statisticalChart);
+import kanban from './components/kanban/metadata.js';
+registerComponent(kanban);
+import calendar from './components/calendar/metadata.js';
+registerComponent(calendar);
+import cardView from './components/card-view/metadata.js';
+registerComponent(cardView);
+import pivotTable from './components/pivot-table/metadata.js';
+registerComponent(pivotTable);
+import imageHotspot from './components/image-hotspot/metadata.js';
+registerComponent(imageHotspot);
+import barcodeQRCode from './components/barcode-qrcode/metadata.js';
+registerComponent(barcodeQRCode);
+import auditLogDrawer from './components/audit-log-drawer/metadata.js';
+registerComponent(auditLogDrawer);
+import resourceScheduler from './components/resource-scheduler/metadata.js';
+registerComponent(resourceScheduler);
+import kpiDashboard from './components/kpi-dashboard/metadata.js';
+registerComponent(kpiDashboard);
+import imageAnnotation from './components/image-annotation/metadata.js';
+registerComponent(imageAnnotation);
+for (const component of listComponents()) {
+  const article = document.createElement('article'); article.className = 'panel';
+  for (const [label, value] of Object.entries(component)) {
+    if (label === 'demoUrl') continue;
+    const heading = document.createElement('h2'); heading.textContent = ({id:'元件識別碼',name:'元件名稱',version:'版本',purpose:'用途',dependencies:'相依需求',configuration:'支援設定',usageExample:'使用範例'})[label] || label;
+    const content = document.createElement(label === 'usageExample' ? 'pre' : 'p');
+    content.textContent = typeof value === 'object' ? JSON.stringify(value, null, 2) : value;
+    article.append(heading, content);
+  }
+  const link = document.createElement('a'); link.className = 'button primary'; link.href = component.demoUrl; link.textContent = '開啟實際 ERP 示範 →'; article.append(link);
+  document.querySelector('#catalog').append(article);
+}
+</script></body></html>

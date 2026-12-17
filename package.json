@@ -1,0 +1,9 @@
+{
+  "name": "aiuicomputil",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:barcode": "node --test tests/barcode-qrcode/encoding.test.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

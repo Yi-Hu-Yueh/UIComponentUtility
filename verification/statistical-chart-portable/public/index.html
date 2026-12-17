@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>統計圖表獨立移植驗證</title><body style="font:15px system-ui;margin:24px;background:#eff4f8"><h1>統計圖表獨立移植驗證</h1><p>本頁僅使用此目錄的元件副本及本地 JSON，不依賴元件庫服務。</p><p id="result" role="status"></p><div id="chart"></div><script type="module">
+import {createStatisticalChart} from './components/statistical-chart/statistical-chart.js';
+const chart=createStatisticalChart({title:'獨立來源統計',categoryField:'caption',categoryIdField:'code',series:[{id:'actual',field:'measured',label:'實際值',color:'#2677bd'},{id:'plan',field:'planned',label:'參考值',color:'#238575'}],onElementClick:({categoryId,formattedValue})=>{document.querySelector('#result').textContent=`已選取 ${categoryId}：${formattedValue}`;}});
+document.querySelector('#chart').append(chart);const response=await fetch('./data.json');chart.setData(await response.json());document.querySelector('#result').textContent='已從獨立本地來源載入 3 個分類、2 個數列。';
+</script></body></html>

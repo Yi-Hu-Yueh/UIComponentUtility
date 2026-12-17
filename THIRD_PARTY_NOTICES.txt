@@ -1,0 +1,21 @@
+第三方套件與授權
+
+隨來源碼提供的瀏覽器套件：
+@bwip-js/browser 4.11.4 — MIT
+Copyright (c) 2011-2026 Mark Warren
+Barcode Writer in Pure PostScript (BWIPP), version 2026-05-28 — MIT
+Copyright (c) 2004-2024 Terry Burton
+來源：https://github.com/metafloor/bwip-js
+完整 MIT 條款保留於 components/barcode-qrcode/vendor/LICENSE，
+bwip-js.mjs 與 bwipp.mjs 檔頭亦保留原始著作權與授權條款。
+獨立示範中的相同 vendor 副本包含相同授權資訊。
+
+由 pip 另行安裝，未複製套件原始碼：
+FastAPI — MIT；Pydantic — MIT；Uvicorn — BSD-3-Clause；
+HTTPX — BSD-3-Clause；pytest — MIT。
+tzdata — Apache-2.0（套件）及 public domain（IANA 時區資料）。
+其相依套件與完整授權文件由 pip 安裝至各套件的 dist-info/licenses 目錄。
+選用的條碼驗證工具：Pillow — HPND；ZXing-C++ — Apache-2.0。
+這些驗證工具不影響瀏覽器元件或 ERP 示範的正常執行。
+
+未使用 CDN；第三方標示僅適用其對應套件，不代表本專案其他來源碼的授權。

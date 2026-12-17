@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>條件式欄位示範</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="conditional-field-demo.css"></head>
+<body><header><div><h1>條件式欄位示範</h1><p>依欄位值即時顯示；隱藏時保留內容，儲存後可重新載入。</p></div><a class="button" href="./">返回維護作業</a><a class="button" href="/catalog.html">元件目錄</a></header>
+<main class="workspace"><section class="panel"><h2 id="heading">新增示範記錄</h2><form id="example">
+<label>記錄名稱<input name="title" required maxlength="120"></label>
+<h3>控制欄位</h3><div class="control-grid">
+<label>文字<input name="text_value" placeholder="輸入「重要」可顯示 OR 欄位"></label>
+<label>數字<input name="number_value" type="number" step="any"></label>
+<label class="check"><input name="boolean_value" type="checkbox">啟用</label>
+<label>日期<input name="date_value" type="date"></label>
+<label>顯示模式<select name="dropdown_value"><option value="basic">基本</option><option value="extended">延伸</option></select></label>
+<fieldset><legend>優先程度</legend><label class="check"><input type="radio" name="radio_value" value="normal">一般</label><label class="check"><input type="radio" name="radio_value" value="priority">優先</label></fieldset>
+<label>通知管道（可多選）<select name="multiple_value" multiple size="3"><option value="email">電子郵件</option><option value="sms">簡訊</option><option value="phone">電話</option></select></label>
+</div><h3>依條件顯示的欄位</h3><p class="note">切換控制欄位可隱藏內容；再次符合條件時，原值仍會出現。</p>
+<div data-target="single_note"><label>單一條件備註<input name="single_note"></label><small>顯示模式 = 延伸</small></div>
+<div data-target="and_note"><label>AND 條件備註<input name="and_note"></label><small>啟用 AND 數字 ≥ 10</small></div>
+<div data-target="or_note"><label>OR 條件備註<input name="or_note"></label><small>優先程度 = 優先 OR 文字包含「重要」</small></div>
+<div data-target="number_note"><label>數字區間備註<input name="number_note"></label><small>10 ≤ 數字 ≤ 20</small></div>
+<div data-target="date_note"><label>日期條件備註<input name="date_note"></label><small>日期 ≥ 2026-01-01</small></div>
+<div data-target="multiple_note"><label>多選條件備註<input name="multiple_note"></label><small>通知管道包含電子郵件</small></div>
+<div data-target="null_note"><label>空值條件備註<input name="null_note"></label><small>文字為空</small></div>
+<div class="form-actions"><button class="primary" type="submit">儲存記錄</button><button id="cancel" type="button">取消變更</button><button type="reset">重設為預設值</button><button id="new" type="button">新增記錄</button></div></form>
+<p id="message" role="status" aria-live="polite"></p><p id="visibility" role="status"></p></section>
+<section class="panel"><h2>已儲存的示範記錄</h2><button id="refresh">重新載入記錄</button><ul id="records"></ul><p class="note">「取消變更」恢復上次載入或儲存的內容；「重設」恢復空白預設值，均不寫入資料庫。隱藏值仍會儲存。</p></section></main><script type="module" src="conditional-field-demo.js"></script></body></html>

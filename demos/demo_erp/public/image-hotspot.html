@@ -1,0 +1,4 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圖片熱點示範</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="image-hotspot-demo.css"></head><body>
+<header><div><h1>圖片熱點 · 倉庫示意</h1><p>熱點位置獨立儲存；商品資訊來自現有實際商品資料。</p></div><a class="button" href="./?entity=products">商品維護</a><a class="button" href="/catalog.html">元件目錄</a></header>
+<main><div class="actions"><button id="reload">重新載入配置</button><button id="refresh-products">更新商品資訊</button></div><p id="summary" role="status" aria-live="polite">正在讀取配置…</p><div id="hotspot" class="panel"></div></main>
+<dialog id="editor" aria-labelledby="editor-title"><div class="editor-heading"><h2 id="editor-title">既有商品維護</h2><button id="close-editor">關閉編輯器</button></div><iframe title="既有商品維護表單"></iframe></dialog><script type="module" src="image-hotspot-demo.js"></script></body></html>
